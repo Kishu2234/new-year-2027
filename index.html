@@ -202,15 +202,12 @@
         setTimeout(function() { overlay.style.display = 'none'; }, 750);
       }, 480);
     }
-
-    function shareOnWhatsApp() {
+       function shareOnWhatsApp() {
       var pageUrl = window.location.href;
       var msg = "✨ *Happy New Year 2027!* ✨\n\nKishan S has sent you a special interactive New Year surprise! Tap the link below to open your envelope and light the rocket 🎆👇\n" + pageUrl;
       var waUrl = "https://whatsapp.com" + encodeURIComponent(msg);
-      var win = window.open(waUrl, "_blank");
-      if (!win) {
-        window.location.href = waUrl;
-      }
+      window.location.href = waUrl;
+    }
     }
 
     var canvas = document.getElementById('world');
