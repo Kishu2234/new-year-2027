@@ -130,7 +130,11 @@
     }
 
     .btn-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
-    .btn-replay, .btn-share { padding: 11px 22px; font-size: 0.92rem; font-weight: 700; border: none; border-radius: 30px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-replay, .btn-share {
+      padding: 12px 22px; font-size: 0.92rem; font-weight: 700;
+      border: none; border-radius: 30px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+    }
     .btn-replay { color: #0b0f19; background: linear-gradient(135deg, #fef08a, #f59e0b); box-shadow: 0 5px 18px rgba(245, 158, 11, 0.45); }
     .btn-share { color: #fff; background: linear-gradient(135deg, #25d366, #128c7e); box-shadow: 0 5px 18px rgba(37, 211, 102, 0.45); }
   </style>
@@ -202,13 +206,15 @@
         setTimeout(function() { overlay.style.display = 'none'; }, 750);
       }, 480);
     }
-       function shareOnWhatsApp() {
-      var pageUrl = window.location.href;
-      var msg = "✨ *Happy New Year 2027!* ✨\n\nKishan S has sent you a special interactive New Year surprise! Tap the link below to open your envelope and light the rocket 🎆👇\n" + pageUrl;
-      var waUrl = "https://whatsapp.com" + encodeURIComponent(msg);
-      window.location.href = waUrl;
+
+         function setWhatsAppShareUrl() {
+      var btn = document.getElementById('waBtn');
+      if (!btn) return;
+      var msg = "✨ *Happy New Year 2027!* ✨\n\nKishan S has sent you a special interactive New Year surprise! Tap the link below to open your envelope and light the rocket 🎆👇\n" + window.location.href;
+    btn.href = "https://whatsapp.com" + encodeURIComponent(msg);
+
     }
-    }
+
 
     var canvas = document.getElementById('world');
     var ctx = canvas.getContext('2d');
