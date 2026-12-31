@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 - From Kishan S ✨</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body, html {
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 85%, #12233d 0%, #070e1c 55%, #02050a 100%);
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif; color: #fff;
+    }
+
+    /* 1. Envelope Screen */
+    #envelopeScreen {
+      position: fixed; inset: 0; z-index: 999;
+      background: radial-gradient(circle at center, #1b2845 0%, #090e1a 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    #envelopeScreen.opened { opacity: 0; transform: scale(1.12); pointer-events: none; }
+
+    .envelope-box {
+      position: relative; width: min(320px, 86vw); height: 210px; cursor: pointer;
+      animation: floatEnv 2.5s ease-in-out infinite;
+    }
+    @keyframes floatEnv { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .env-back { position: absolute; inset: 0; background: #991b1b; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    .env-card {
+      position: absolute; left: 14px; right: 14px; top: 14px; bottom: 14px;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7); border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 12px; color: #78350f; transition: transform 0.55s ease;
+    }
+    .envelope-box.opening .env-card { transform: translateY(-60px); }
+    .env-card h3 { font-family: 'Cinzel Decorative', serif; font-size: 1.4rem; font-weight: 900; color: #b45309; }
+    .env-card p { font-size: 0.85rem; margin-top: 4px; color: #92400e; font-weight: 600; }
+
+    .env-left { position: absolute; inset: 0; background: #b91c1c; border-radius: 12px; clip-path: polygon(0 0, 52% 54%, 0 100%); }
+    .env-right { position: absolute; inset: 0; background: #b91c1c; border-radius: 12px; clip-path: polygon(100% 0, 48% 54%, 100% 100%); }
+    .env-bottom { position: absolute; inset: 0; background: #dc2626; border-radius: 12px; clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
+    .env-top {
+      position: absolute; inset: 0; background: #ef4444; border-radius: 12px;
+      clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top center;
+      transition: transform 0.5s ease; z-index: 3;
+    }
+    .envelope-box.opening .env-top { transform: rotateX(180deg); z-index: 0; }
+
+    .wax-seal {
+      position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%);
+      width: 52px; height: 52px; border-radius: 50%; z-index: 4;
+      background: radial-gradient(circle at 35% 35%, #fde047, #d97706);
+      border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; box-shadow: 0 4px 15px rgba(0,0,0,0.45);
+    }
+    .envelope-box.opening .wax-seal { opacity: 0; }
+
+    .env-sender { margin-top: 18px; font-size: 1.05rem; font-weight: 600; color: #fde047; letter-spacing: 0.5px; }
+
+    .open-btn {
+      margin-top: 16px; padding: 14px 34px; font-size: 1.1rem; font-weight: 700;
+      color: #1e1b18; background: linear-gradient(135deg, #fef08a, #f59e0b);
+      border: none; border-radius: 50px; cursor: pointer;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5); animation: pulseBtn 1.5s infinite;
+    }
+    @keyframes pulseBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    /* 2. Main Scene */
+    .stage { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; }
+    canvas.layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    #skyFlash {
+      position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 230, 150, 0.35), transparent 70%);
+      transition: opacity 0.15s ease-out;
+    }
+    .intro { position: relative; z-index: 10; text-align: center; margin-top: 4.5vh; padding: 0 16px; transition: opacity 0.5s; }
+    .intro h1 { font-size: clamp(1.5rem, 4.5vw, 2.8rem); color: #fef08a; text-shadow: 0 2px 20px rgba(254, 240, 138, 0.45); }
+    .intro p { margin-top: 8px; font-size: clamp(0.95rem, 2vw, 1.15rem); color: #cbd5e1; }
+
+    /* STYLISH LUXURY WISH CARD */
+    .celebration-text {
+      position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%) scale(0.6);
+      z-index: 20; text-align: center; opacity: 0; pointer-events: none;
+      transition: all 0.95s cubic-bezier(0.16, 1, 0.3, 1); width: 92%; max-width: 650px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(7, 11, 22, 0.82));
+      backdrop-filter: blur(10px);
+      padding: 28px 22px; border-radius: 26px;
+      border: 1.5px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.75), inset 0 0 25px rgba(253, 224, 71, 0.12);
+    }
+    .celebration-text.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    .top-ornament {
+      font-size: 0.95rem; letter-spacing: 6px; color: #fde047;
+      margin-bottom: 10px; opacity: 0.9;
+    }
+
+    .celebration-text .wish-msg {
+      font-size: clamp(1rem, 2.3vw, 1.32rem); line-height: 1.6;
+      color: #f1f5f9; font-weight: 400; letter-spacing: 0.3px;
+    }
+
+    .divider-line {
+      width: 65%; height: 1px; margin: 16px auto 12px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.75), transparent);
+    }
+
+    .stylish-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8.5vw, 4.8rem);
+      font-weight: 400;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #fde047 0%, #ffffff 30%, #f59e0b 55%, #fffbeb 80%, #fde047 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(253, 224, 71, 0.55));
+      animation: goldShimmer 3s linear infinite;
+    }
+
+    .stylish-year {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.3rem, 7vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      margin-top: 2px;
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 48%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 22px rgba(245, 158, 11, 0.75));
+    }
+
+    @keyframes goldShimmer {
+      to { background-position: 200% center; }
+    }
+
+    .sender-badge {
+      display: inline-block; margin-top: 14px; padding: 6px 22px;
+      border-radius: 50px;
+      background: rgba(253, 224, 71, 0.12);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      font-size: clamp(1rem, 2.4vw, 1.25rem); font-weight: 600;
+      color: #fef08a; letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .replay-btn {
+      display: block; margin: 18px auto 0; padding: 10px 26px; font-size: 0.92rem; font-weight: 600; color: #090d16;
+      background: linear-gradient(135deg, #fef08a, #f59e0b); border: none; border-radius: 30px;
+      cursor: pointer; pointer-events: auto; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    svg.scene { position: absolute; bottom: 0; width: 100%; max-width: 780px; height: 82vh; z-index: 5; overflow: visible; }
+    .fuse-rope { fill: none; stroke: #a8825c; stroke-width: 2.2; stroke-linecap: round; }
+    .fuse-burnt { fill: none; stroke: #111827; stroke-width: 2.2; stroke-linecap: round; }
+    #boyGroup { cursor: pointer; transition: transform 0.55s ease-out; }
+    #match { cursor: grab; }
+
+    @keyframes fingerSlide {
+      0% { transform: translate(0, 0); opacity: 0.95; }
+      65% { transform: translate(-54px, 74px); opacity: 1; }
+      90%, 100% { transform: translate(-54px, 74px); opacity: 0; }
+    }
+    @keyframes arrowDash { to { stroke-dashoffset: -24; } }
+    .guide-finger { animation: fingerSlide 2.1s infinite ease-in-out; }
+    .guide-arrow { stroke-dasharray: 6 6; animation: arrowDash 0.8s linear infinite; }
+
+    @keyframes flameSway { 0%, 100% { transform: scale(1, 1) skewX(-2deg); } 50% { transform: scale(1.04, 0.96) skewX(2deg); } }
+    .real-flame { transform-origin: 0px 6px; animation: flameSway 0.3s infinite alternate; }
+  </style>
+</head>
+<body>
+
+<!-- Envelope Screen -->
+<div id="envelopeScreen" onclick="openEnvelope()">
+  <div class="envelope-box" id="envBox">
+    <div class="env-back"></div>
+    <div class="env-card">
+      <h3>✨ 2027 ✨</h3>
+      <p>From Kishan S</p>
+    </div>
+    <div class="env-left"></div>
+    <div class="env-right"></div>
+    <div class="env-bottom"></div>
+    <div class="env-top"></div>
+    <div class="wax-seal">🎁</div>
+  </div>
+  <div class="env-sender">✨ Special Wish From Kishan S ✨</div>
+  <button type="button" class="open-btn" onclick="openEnvelope()">Click Here to Open 💌</button>
+</div>
+
+<!-- Main Rocket Stage -->
+<main class="stage">
+  <div id="skyFlash"></div>
+  <canvas class="layer" id="sky"></canvas>
+
+  <header class="intro" id="introText">
+    <h1>Light the first rocket of 2027</h1>
+    <p>Drag the matchstick with your finger to the fuse</p>
+  </header>
+
+  <div class="celebration-text" id="celebration">
+    <div class="top-ornament">✦ ✧ ✦</div>
+    <p class="wish-msg">May the New Year bring happiness, good health, and success to you and your entire family. ✨🙏</p>
+    <div class="divider-line"></div>
+    <div class="stylish-script">Happy New Year</div>
+    <div class="stylish-year">2027!</div>
+    <div class="sender-badge">✨ From Kishan S ✨</div>
+    <button type="button" class="replay-btn" onclick="location.reload()">Celebrate Again 🎆</button>
+  </div>
+
+  <svg class="scene" id="scene" viewBox="20 0 580 560" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#152238"/><stop offset="100%" stop-color="#04070d"/>
+      </linearGradient>
+      <linearGradient id="winGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+      <linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#5eead4" stop-opacity="0.45"/><stop offset="50%" stop-color="#115e59" stop-opacity="0.2"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.5"/>
+      </linearGradient>
+      <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#f8fafc"/><rect width="4" height="8" fill="#0f766e"/>
+      </pattern>
+      <radialGradient id="skinFace" cx="35%" cy="40%" r="65%">
+        <stop offset="0%" stop-color="#f3c69f"/><stop offset="100%" stop-color="#9c6239"/>
+      </radialGradient>
+      <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/>
+      </linearGradient>
+      <linearGradient id="outerFlame" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#e85d04"/><stop offset="60%" stop-color="#ffba08"/><stop offset="100%" stop-color="#fff3b0"/>
+      </linearGradient>
+      <radialGradient id="fireGlow">
+        <stop offset="0%" stop-color="#fff"/><stop offset="50%" stop-color="#fde047"/><stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Ground World (Houses + Crowd + Boy + Bottle) -->
+    <g id="groundWorld">
+      <!-- Houses -->
+      <g transform="translate(-45, 535)">
+        <rect x="0" y="-175" width="145" height="175" fill="#131e33" stroke="#1e2d4a" />
+        <polygon points="-10,-175 72,-225 155,-175" fill="#1e293b" />
+        <rect x="20" y="-150" width="32" height="36" rx="2" fill="url(#winGlow)" opacity="0.9" />
+        <rect x="85" y="-150" width="36" height="44" rx="2" fill="url(#winGlow)" opacity="0.85" />
+        <rect x="24" y="-82" width="34" height="32" rx="2" fill="url(#winGlow)" opacity="0.8" />
+        <rect x="88" y="-75" width="32" height="75" fill="#0b1320" />
+      </g>
+      <g transform="translate(115, 535)">
+        <rect x="0" y="-135" width="125" height="135" fill="#16233b" stroke="#223456" />
+        <polygon points="-8,-135 62,-178 133,-135" fill="#24334d" />
+        <rect x="18" y="-108" width="30" height="30" rx="2" fill="url(#winGlow)" opacity="0.9" />
+        <rect x="76" y="-108" width="30" height="30" rx="2" fill="url(#winGlow)" opacity="0.8" />
+        <rect x="49" y="-58" width="26" height="58" fill="#0d1626" />
+      </g>
+      <g transform="translate(310, 535)">
+        <rect x="0" y="-155" width="140" height="155" fill="#121d30" stroke="#1d2c47" />
+        <polygon points="-8,-155 70,-198 148,-155" fill="#1e293b" />
+        <rect x="22" y="-128" width="32" height="32" rx="2" fill="url(#winGlow)" opacity="0.88" />
+        <rect x="86" y="-128" width="32" height="32" rx="2" fill="url(#winGlow)" opacity="0.75" />
+        <rect x="22" y="-72" width="32" height="30" rx="2" fill="url(#winGlow)" opacity="0.85" />
+        <rect x="84" y="-68" width="30" height="68" fill="#09101c" />
+      </g>
+      <g transform="translate(465, 535)">
+        <rect x="0" y="-190" width="155" height="190" fill="#152136" stroke="#223352" />
+        <rect x="-6" y="-198" width="167" height="10" fill="#273754" />
+        <rect x="24" y="-165" width="34" height="36" rx="2" fill="url(#winGlow)" opacity="0.9" />
+        <rect x="92" y="-165" width="34" height="36" rx="2" fill="url(#winGlow)" opacity="0.82" />
+        <rect x="24" y="-102" width="34" height="34" rx="2" fill="url(#winGlow)" opacity="0.85" />
+      </g>
+
+      <!-- Street -->
+      <rect x="-500" y="535" width="1600" height="120" fill="url(#groundGrad)" />
+      <line x1="-500" y1="535" x2="1100" y2="535" stroke="#263859" stroke-width="1.5" />
+
+      <!-- Crowd -->
+      <g transform="translate(75, 535)" opacity="0.85">
+        <rect x="-12" y="-85" width="10" height="48" fill="#0f172a" /><rect x="0" y="-85" width="10" height="48" fill="#1e293b" />
+        <path d="M -14 -148 Q -14 -155 0 -155 Q 14 -155 14 -148 L 12 -82 L -12 -82 Z" fill="#1d4ed8" />
+        <circle cx="0" cy="-174" r="14" fill="#b0754c" /><path d="M -14 -176 C -14 -192, 14 -192, 14 -176 Z" fill="#09090b" />
+      </g>
+      <g transform="translate(135, 535)" opacity="0.9">
+        <rect x="-13" y="-88" width="11" height="50" fill="#1e293b" /><rect x="1" y="-88" width="11" height="50" fill="#0f172a" />
+        <path d="M -15 -154 Q -15 -162 0 -162 Q 15 -162 15 -154 L 13 -85 L -13 -85 Z" fill="#7e22ce" />
+        <circle cx="2" cy="-182" r="15" fill="#c98a5b" /><path d="M -13 -184 C -13 -202, 16 -202, 17 -184 Z" fill="#18181b" />
+        <path d="M 8 -150 Q 24 -165 30 -182" fill="none" stroke="#c98a5b" stroke-width="8" stroke-linecap="round" />
+        <rect x="26" y="-194" width="7" height="13" rx="1.5" fill="#38bdf8" />
+      </g>
+      <g transform="translate(510, 535)" opacity="0.88">
+        <rect x="-13" y="-88" width="11" height="50" fill="#0f172a" /><rect x="1" y="-88" width="11" height="50" fill="#1e293b" />
+        <path d="M -15 -154 Q -15 -162 0 -162 Q 15 -162 15 -154 L 13 -85 L -13 -85 Z" fill="#be123c" />
+        <circle cx="-1" cy="-182" r="15" fill="#c98a5b" /><path d="M -16 -184 C -16 -202, 14 -202, 14 -184 Z" fill="#09090b" />
+      </g>
+      <g transform="translate(565, 535)" opacity="0.82">
+        <rect x="-12" y="-84" width="10" height="48" fill="#1e293b" /><rect x="0" y="-84" width="10" height="48" fill="#0f172a" />
+        <path d="M -14 -146 Q -14 -153 0 -153 Q 14 -153 14 -146 L 12 -81 L -12 -81 Z" fill="#0284c7" />
+        <circle cx="-1" cy="-172" r="14" fill="#a66c44" /><path d="M -15 -174 C -15 -190, 13 -190, 13 -174 Z" fill="#18181b" />
+      </g>
+
+      <!-- Small Bottle -->
+      <g id="bottle">
+        <path d="M 252 482 L 252 536 Q 252 540 257 540 L 273 540 Q 278 540 278 536 L 278 482 Q 278 471 270 465 L 270 451 L 260 451 L 260 465 Q 252 471 252 482 Z"
+              fill="url(#glassBody)" stroke="#99f6e4" stroke-width="1.2" />
+        <rect x="258.5" y="448.5" width="13" height="3" rx="1.5" fill="#99f6e4" />
+      </g>
+
+      <!-- Boy -->
+      <g id="boyGroup" transform="translate(0, 0)">
+        <rect x="355" y="280" width="105" height="260" fill="transparent" />
+        <path id="boyBackArm" d="M 412 375 Q 436 410 432 442" fill="none" stroke="#a66c44" stroke-width="11.5" stroke-linecap="round" />
+        <path d="M 412 445 L 430 445 L 427 528 L 412 528 Z" fill="#0f172a" />
+        <path d="M 388 445 L 410 445 L 407 528 L 391 528 Z" fill="#1e293b" />
+        <path d="M 408 537 L 432 537 L 430 527 Q 417 524 408 537 Z" fill="#334155" />
+        <path d="M 380 537 L 409 537 L 407 526 Q 391 523 380 537 Z" fill="#475569" />
+
+        <g id="boyUpperBody" style="transition: transform 0.55s ease-out;">
+          <path d="M 386 368 Q 386 359 398 359 L 422 359 Q 432 359 432 370 L 430 448 L 388 448 Z" fill="url(#jacketGrad)" />
+          <rect x="403" y="344" width="13" height="17" rx="4" fill="#d89b6c" />
+          <path d="M 381 316 C 381 293, 430 291, 433 317 C 434 334, 420 348, 401 348 C 385 348, 380 333, 381 316 Z" fill="url(#skinFace)" />
+          <path d="M 378 313 C 376 286, 407 278, 430 290 C 441 297, 440 315, 434 321 C 433 307, 421 300, 403 300 C 390 300, 383 306, 378 313 Z" fill="#18181b" />
+          <circle id="eyeLeft" cx="389.2" cy="316" r="2.5" fill="#1c1917" />
+          <circle id="eyeRight" cx="407" cy="316" r="2.6" fill="#1c1917" />
+          <path id="boyMouth" d="M 391 334 Q 398 338 405 334" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" />
+          <path id="boyFrontArm" d="M 400 374 Q 378 398 358 408" fill="none" stroke="#d89b6c" stroke-width="12" stroke-linecap="round" />
+          <g id="boyHandGroup" transform="translate(358, 408)">
+            <circle cx="0" cy="0" r="6.8" fill="#d89b6c" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Matchstick -->
+      <g id="match" transform="translate(364, 376)">
+        <circle cx="0" cy="10" r="55" fill="transparent" />
+        <g transform="rotate(14)">
+          <rect x="-2.1" y="10" width="4.2" height="38" rx="1.5" fill="#d4a373" />
+          <rect x="-2.1" y="10" width="4.2" height="11" rx="0.8" fill="#291d16" />
+        </g>
+        <ellipse cx="0" cy="7.5" rx="4.2" ry="6" fill="#1c0a04" />
+        <g class="real-flame">
+          <path d="M 0 -26 C 9 -13, 10.5 -1, 0 9 C -10.5 -1, -9 -13, 0 -26 Z" fill="url(#outerFlame)" />
+          <path d="M 0 -16 C 5 -7, 5.8 1, 0 7.5 C -5.8 1, -5 -7, 0 -16 Z" fill="#ffffff" />
+        </g>
+      </g>
+
+      <!-- Arrow & Finger Hint -->
+      <g id="dragHintGroup" pointer-events="none">
+        <path class="guide-arrow" d="M 354 378 Q 325 398 312 442" fill="none" stroke="#fef08a" stroke-width="2.8" stroke-linecap="round" />
+        <polygon points="308,450 307,438 318,442" fill="#fef08a" />
+        <g class="guide-finger"><text x="356" y="395" font-size="28">👆</text></g>
+      </g>
+    </g>
+
+    <!-- Rocket -->
+    <g id="rocketGroup">
+      <g id="exhaust" opacity="0">
+        <ellipse cx="265" cy="465" rx="12" ry="48" fill="url(#fireGlow)" />
+        <ellipse cx="265" cy="452" rx="5.5" ry="26" fill="#ffffff" />
+      </g>
+      <rect x="263.5" y="432" width="3" height="96" rx="1.2" fill="#a97142" />
+      <rect x="255" y="388" width="20" height="46" rx="2" fill="url(#stripes)" />
+      <rect x="255" y="393" width="20" height="5" fill="#dc2626" />
+      <rect x="255" y="423" width="20" height="5" fill="#dc2626" />
+      <polygon points="265,358 251,389 279,389" fill="#ef4444" />
+      <path id="fusePath" class="fuse-rope" d="M 265 434 Q 266 456 284 462 T 306 453" />
+      <path id="fuseBurnt" class="fuse-burnt" d="M 265 434 Q 266 456 284 462 T 306 453" stroke-dasharray="100" stroke-dashoffset="100" />
+      <circle id="fuseSpark" cx="306" cy="453" r="0" fill="#fef08a" />
+    </g>
+  </svg>
+</main>
+
+<script>
+  let audioCtx = null;
+  function initAudio() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+  }
+
+  function openEnvelope() {
+    initAudio();
+    const envScreen = document.getElementById('envelopeScreen');
+    const envBox = document.getElementById('envBox');
+    if (envScreen.classList.contains('opened')) return;
+    envBox.classList.add('opening');
+    setTimeout(() => {
+      envScreen.classList.add('opened');
+      setTimeout(() => { envScreen.style.display = 'none'; }, 650);
+    }, 480);
+  }
+
+  function playBeep(freqStart, freqEnd, dur) {
+    try {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function playBurstSound() {
+    try {
+      if (!audioCtx) return;
+      const len = audioCtx.sampleRate * 1.4;
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.32));
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const flt = audioCtx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 420;
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.5, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.4);
+      src.connect(flt); flt.connect(g); g.connect(audioCtx.destination); src.start();
+    } catch (e) {}
+  }
+
+  const canvas = document.getElementById('sky'), ctx = canvas.getContext('2d');
+  let width, height;
+  function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+
+  const stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.5 + 0.3, a: Math.random(), s: Math.random() * 0.02 + 0.005 }));
+  let particles = [], skyPanOffset = 0;
+
+  function createFirework(x, y) {
+    const flash = document.getElementById('skyFlash');
+    flash.style.opacity = '1'; setTimeout(() => { flash.style.opacity = '0'; }, 120);
+    playBurstSound();
+    const cols = ['#fde047', '#fb7185', '#38bdf8', '#c084fc', '#4ade80', '#ffffff'];
+    const c = cols[Math.floor(Math.random() * cols.length)];
+    for (let i = 0; i < 120; i++) {
+      const ang = (Math.PI * 2 * i) / 120 + (Math.random() - 0.5) * 0.2;
+      const spd = Math.random() * 7 + 1.5;
+      particles.push({ x, y, px: x, py: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, alpha: 1, color: c, decay: Math.random() * 0.012 + 0.009 });
+    }
+  }
+
+  function animateSky() {
+    ctx.clearRect(0, 0, width, height);
+    stars.forEach(s => {
+      s.a += s.s;
+      const sy = ((s.y * height) + skyPanOffset) % height;
+      ctx.fillStyle = `rgba(255,255,255,${0.35 + Math.abs(Math.sin(s.a)) * 0.65})`;
+      ctx.beginPath(); ctx.arc(s.x * width, sy, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i]; p.px = p.x; p.py = p.y;
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy *= 0.985; p.vy += 0.065; p.alpha -= p.decay;
+      if (p.alpha <= 0) particles.splice(i, 1);
+      else {
+        ctx.globalAlpha = p.alpha; ctx.strokeStyle = p.color; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+    }
+    requestAnimationFrame(animateSky);
+  }
+  animateSky();
+
+  const svg = document.getElementById('scene'), match = document.getElementById('match');
+  const dragHint = document.getElementById('dragHintGroup'), groundWorld = document.getElementById('groundWorld');
+  const boyGroup = document.getElementById('boyGroup'), boyUpper = document.getElementById('boyUpperBody');
+  const boyArm = document.getElementById('boyFrontArm'), boyBackArm = document.getElementById('boyBackArm');
+  const boyHand = document.getElementById('boyHandGroup');
+
+  let mx = 364, my = 376, isLit = false, isAuto = false, isDrag = false;
+
+  function updateBoyArm(x, y) {
+    const bend = Math.max(0, Math.min(1, (y - 376) / 80)) * -14;
+    boyUpper.setAttribute('transform', `rotate(${bend}, 405, 445)`);
+    const hx = x - 6, hy = y + 32;
+    boyArm.setAttribute('d', `M 400 374 Q ${(400 + hx) / 2 + 8} ${(374 + hy) / 2 + 12} ${hx} ${hy}`);
+    boyHand.setAttribute('transform', `translate(${hx}, ${hy})`);
+  }
+  updateBoyArm(mx, my);
+
+  function getSVGPos(e) {
+    const pt = svg.createSVGPoint();
+    pt.x = e.touches ? e.touches[0].clientX : e.clientX;
+    pt.y = e.touches ? e.touches[0].clientY : e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  function autoLight() {
+    initAudio();
+    if (isLit || isAuto) return;
+    isAuto = true; dragHint.style.display = 'none';
+    const sx = mx, sy = my, tx = 310, ty = 456;
+    let step = 0;
+    const iv = setInterval(() => {
+      step += 0.06;
+      if (step >= 1) { clearInterval(iv); mx = tx; my = ty; match.setAttribute('transform', `translate(${mx},${my})`); updateBoyArm(mx, my); igniteFuse(); return; }
+      mx = sx + (tx - sx) * step; my = sy + (ty - sy) * step;
+      match.setAttribute('transform', `translate(${mx},${my})`); updateBoyArm(mx, my);
+    }, 20);
+  }
+
+  boyGroup.addEventListener('click', autoLight);
+  boyGroup.addEventListener('touchstart', (e) => { e.preventDefault(); autoLight(); }, { passive: false });
+  match.addEventListener('mousedown', () => { initAudio(); if (!isLit && !isAuto) { isDrag = true; dragHint.style.display = 'none'; } });
+  match.addEventListener('touchstart', (e) => { initAudio(); e.preventDefault(); if (!isLit && !isAuto) { isDrag = true; dragHint.style.display = 'none'; } }, { passive: false });
+
+  window.addEventListener('mousemove', onDrag);
+  window.addEventListener('touchmove', onDrag, { passive: false });
+  window.addEventListener('mouseup', () => isDrag = false);
+  window.addEventListener('touchend', () => isDrag = false);
+
+  function onDrag(e) {
+    if (!isDrag || isLit || isAuto) return;
+    if (e.touches) e.preventDefault();
+    const p = getSVGPos(e);
+    mx = Math.max(295, Math.min(435, p.x)); my = Math.max(350, Math.min(485, p.y));
+    match.setAttribute('transform', `translate(${mx},${my})`); updateBoyArm(mx, my);
+    if (Math.hypot(mx - 306, (my - 8) - 453) < 28) igniteFuse();
+  }
+
+  function igniteFuse() {
+    isLit = true; isDrag = false; dragHint.style.display = 'none';
+    match.style.opacity = '0'; match.style.transition = 'opacity 0.25s';
+    boyUpper.setAttribute('transform', 'rotate(0, 405, 445)');
+    boyGroup.setAttribute('transform', 'translate(38, 0)');
+    boyArm.setAttribute('d', 'M 400 374 Q 374 348 380 321');
+    boyHand.setAttribute('transform', 'translate(380, 321)');
+    boyBackArm.setAttribute('d', 'M 422 374 Q 446 348 435 321');
+
+    const fusePath = document.getElementById('fusePath'), fuseBurnt = document.getElementById('fuseBurnt'), spark = document.getElementById('fuseSpark');
+    const len = fusePath.getTotalLength();
+    fuseBurnt.setAttribute('stroke-dasharray', len); fuseBurnt.setAttribute('stroke-dashoffset', len);
+    spark.setAttribute('r', '4.5');
+
+    let prog = 0;
+    const iv = setInterval(() => {
+      prog += 0.025;
+      if (prog >= 1) { clearInterval(iv); spark.setAttribute('r', '0'); launchRocket(); return; }
+      const cur = len * (1 - prog);
+      fuseBurnt.setAttribute('stroke-dashoffset', cur);
+      const pt = fusePath.getPointAtLength(cur);
+      spark.setAttribute('cx', pt.x); spark.setAttribute('cy', pt.y);
+    }, 25);
+  }
+
+  function launchRocket() {
+    playBeep(320, 1650, 1.6);
+    document.getElementById('introText').style.opacity = '0';
+    document.getElementById('exhaust').setAttribute('opacity', '1');
+    const rocket = document.getElementById('rocketGroup');
+    let ry = 0, gDrop = 0, spd = 2.2;
+
+    const iv = setInterval(() => {
+      spd += 0.65; skyPanOffset += spd * 1.1;
+      if (gDrop < 820) {
+        gDrop += spd * 1.25;
+        groundWorld.setAttribute('transform', `translate(0, ${gDrop})`);
+        ry -= spd * 0.25;
+      } else {
+        ry -= spd * 0.95;
+      }
+      rocket.setAttribute('transform', `translate(0, ${ry})`);
+      if (gDrop >= 820 && ry < -240) { clearInterval(iv); showCelebration(); }
+    }, 20);
+  }
+
+  function showCelebration() {
+    document.getElementById('rocketGroup').style.display = 'none';
+    document.getElementById('celebration').classList.add('show');
+    createFirework(width * 0.5, height * 0.22);
+    setTimeout(() => createFirework(width * 0.26, height * 0.28), 340);
+    setTimeout(() => createFirework(width * 0.74, height * 0.25), 650);
+    setTimeout(() => createFirework(width * 0.40, height * 0.18), 980);
+    setTimeout(() => createFirework(width * 0.62, height * 0.30), 1320);
+    setInterval(() => { createFirework(width * (0.2 + Math.random() * 0.6), height * (0.14 + Math.random() * 0.28)); }, 1700);
+  }
+</script>
+</body>
+</html>
